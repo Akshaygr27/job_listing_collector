@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TechJobs Practice Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    .job-card { border: 1px solid #ccc; padding: 14px; margin-bottom: 12px; border-radius: 6px; }
+    .job-title { font-size: 18px; font-weight: bold; }
+    .meta { color: #444; margin: 6px 0; }
+    .pagination button { margin-right: 8px; padding: 6px 12px; }
+  </style>
+</head>
+<body>
+  <h1>TechJobs Practice Board</h1>
+  <nav><a id="jobs-nav" href="#listings">Browse Job Listings</a></nav>
+  <section id="listings">
+    <div id="job-list"></div>
+    <div class="pagination">
+      <button id="prev-page" type="button">Previous</button>
+      <span id="page-indicator">Page 1 of 2</span>
+      <button id="next-page" type="button">Next Page</button>
+      <button id="load-more" type="button">Load More (Infinite)</button>
+    </div>
+  </section>
+
+  <script>
+    const page1Jobs = [
+      {
+        title: "Python Developer",
+        company: "ABC Technologies",
+        location: "Kochi",
+        experience: "1-3 years",
+        posted: "2026-12-08",
+        summary: "Build backend automation APIs and data pipelines in Python.",
+        url: "https://example-jobs.local/jobs/101"
+      },
+      {
+        title: "Software Tester",
+        company: "XYZ Solutions",
+        location: "Trivandrum",
+        experience: "0-2 years",
+        posted: "2026-12-09",
+        summary: "Write automated end-to-end test suites and verify release quality.",
+        url: "https://example-jobs.local/jobs/102"
+      },
+      {
+        title: "Python Developer",
+        company: "ABC Technologies",
+        location: "Kochi",
+        experience: "1-3 years",
+        posted: "2026-12-08",
+        summary: "Build backend automation APIs and data pipelines in Python.",
+        url: "https://example-jobs.local/jobs/101"
+      }
+    ];
+
+    const page2Jobs = [
+      {
+        title: "React Developer",
+        company: "Tech Solutions",
+        location: "Bengaluru",
+        experience: "2-4 years",
+        posted: "2026-12-10",
+        summary: "Develop responsive React dashboards and reusable UI components.",
+        url: "https://example-jobs.local/jobs/103"
+      },
+      {
+        title: "Data Automation Engineer",
+        company: "Malabar Cloud",
+        location: "Kochi",
+        experience: "2-5 years",
+        posted: "2026-12-10",
+        summary: "Automate ETL workflows, reporting jobs, and cloud integrations.",
+        url: "https://example-jobs.local/jobs/104"
+      }
+    ];
+
+    let currentPage = 1;
+    let extraLoaded = false;
+
+    function renderJobs(list, append = false) {
+      const container = document.getElementById("job-list");
+      if (!append) container.innerHTML = "";
+      list.forEach(job => {
+        const card = document.createElement("article");
+        card.className = "job-card";
+        card.innerHTML = `
+          <h2 class="job-title">${job.title}</h2>
+          <div class="meta">
+            <span class="company">${job.company}</span> |
+            <span class="location">${job.location}</span> |
+            <span class="experience">${job.experience}</span> |
+            <span class="posted">${job.posted}</span>
+          </div>
+          <p class="job-summary">${job.summary}</p>
+          <a class="apply-link" href="${job.url}">Apply Now</a>
+        `;
+        container.appendChild(card);
+      });
+      document.getElementById("page-indicator").textContent = `Page ${currentPage} of 2`;
+    }
+
+    document.getElementById("next-page").addEventListener("click", () => {
+      currentPage = 2;
+      renderJobs(page2Jobs, false);
+    });
+
+    document.getElementById("prev-page").addEventListener("click", () => {
+      currentPage = 1;
+      renderJobs(page1Jobs, false);
+    });
+
+    document.getElementById("load-more").addEventListener("click", () => {
+      if (!extraLoaded) {
+        extraLoaded = true;
+        renderJobs(page2Jobs, true);
+      }
+    });
+
+    renderJobs(page1Jobs, false);
+  </script>
+</body>
+</html>

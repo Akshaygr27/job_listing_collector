@@ -1,0 +1,19 @@
+{
+  "url": "http://127.0.0.1:8765/mock_job_portal.html",
+  "nav_selector": "#jobs-nav",
+  "job_card_selector": ".job-card",
+  "title_selector": ".job-title",
+  "company_selector": ".company",
+  "location_selector": ".location",
+  "experience_selector": ".experience",
+  "posted_date_selector": ".posted",
+  "summary_selector": ".job-summary",
+  "url_selector": "a.apply-link",
+  "next_button_selector": "#next-page",
+  "load_more_selector": "#load-more",
+  "max_pages": 3,
+  "scroll_steps": 2,
+  "csv_output": "jobs.csv",
+  "json_output": "jobs.json",
+  "seen_store": "seen_jobs.json"
+}
